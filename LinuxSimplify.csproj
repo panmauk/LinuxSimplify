@@ -9,7 +9,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <!-- The Linux/Avalonia port lives in linux\ and has its own project; keep its sources and build output out of this one -->
     <DefaultItemExcludes>$(DefaultItemExcludes);linux/**</DefaultItemExcludes>
   </PropertyGroup>
@@ -34,5 +34,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Licence texts that must travel with the program -->
+    <Content Include="licences\windows\*.txt" Link="licences\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>

@@ -6,7 +6,7 @@
     <RootNamespace>LinuxSimplify</RootNamespace>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <!-- No libicu dependency on the target machine (self-contained builds otherwise need it) -->
     <InvariantGlobalization>true</InvariantGlobalization>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>

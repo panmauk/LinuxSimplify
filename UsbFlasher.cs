@@ -71,6 +71,7 @@ namespace LinuxSimplify.Services
             if (drive == null || drive.DiskNumber < 0) return "No USB drive selected";
 
             int systemDisk = HardwareScanner.GetSystemDiskNumber();
+            if (systemDisk < 0) return "Could not tell which disk Windows is running from — refusing to erase anything";
             if (drive.DiskNumber == systemDisk) return "That is the disk Windows is running from — refusing to erase it";
 
             try

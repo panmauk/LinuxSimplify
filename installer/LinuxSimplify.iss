@@ -2,7 +2,7 @@
 ; Build with: installer\build-installer.bat  (or run ISCC.exe on this file after publishing)
 
 #define MyAppName "LinuxSimplify"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "panmauk"
 #define MyAppURL "https://github.com/panmauk/LinuxSimplify"
 #define MyAppExeName "LinuxSimplify.exe"
@@ -19,7 +19,7 @@ AppUpdatesURL={#MyAppURL}
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
-LicenseFile=..\LICENSE
+LicenseFile=LICENCES-SETUP.txt
 OutputDir=Output
 OutputBaseFilename=LinuxSimplify-Setup-{#MyAppVersion}
 SetupIconFile=..\app.ico

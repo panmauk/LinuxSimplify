@@ -51,8 +51,9 @@ namespace LinuxSimplify
             distroResults = new List<DistroCompatibility>();
             currentDownloadState = new DownloadState();
 
-            string exeDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? ".";
-            isoFolderPath = Path.Combine(exeDir, "ISO");
+            // Not next to the program: a normal user can't write to Program Files.
+            isoFolderPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LinuxSimplify", "ISO");
 
             InitializeComponent();
             Closing += OnWindowClosing;
@@ -510,7 +511,14 @@ namespace LinuxSimplify
             usbNextButton.Click += (s, e) =>
             {
                 if (selectedUsbDrive == null) return;
-                StopUsbPolling();
+                StopUsbPolling(); // the list must not change while the question is open
+                if (MessageBox.Show("This will erase EVERYTHING on this drive:\n\n" + $"{selectedUsbDrive.Name} ({selectedUsbDrive.SizeGB} GB)\n\n" +
+                    "External hard drives are listed here too. Is this the right drive?",
+                    "LinuxSimplify", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+                {
+                    ShowUsbSelect();
+                    return;
+                }
                 _ = RunGuarded(DoFlashAsync());
             };
             bp.Children.Add(usbNextButton);
@@ -577,11 +585,6 @@ namespace LinuxSimplify
                                 r.Checked += (s, e) => { selectedUsbDrive = drive; usbNextButton.IsEnabled = true; };
 
                                 if (key(d) == selectedKey)
-                                {
-                                    r.IsChecked = true;
-                                    selectedUsbDrive = d;
-                                }
-                                else if (selectedUsbDrive == null)
                                 {
                                     r.IsChecked = true;
                                     selectedUsbDrive = d;

@@ -301,6 +301,7 @@ namespace LinuxSimplify.Services
             try
             {
                 int systemDisk = GetSystemDiskNumber();
+                if (systemDisk < 0) return drives; // can't tell which disk runs Windows, so offer none
                 using (var searcher = new ManagementObjectSearcher(
                     "SELECT * FROM Win32_DiskDrive WHERE InterfaceType='USB'"))
                 {

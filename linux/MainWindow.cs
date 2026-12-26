@@ -529,10 +529,17 @@ namespace LinuxSimplify
             var bp = new StackPanel { Margin = new Thickness(0, 20, 0, 20) };
             usbNextButton = UIHelper.CreateDarkNextButton("Next");
             usbNextButton.IsEnabled = false;
-            usbNextButton.Click += (s, e) =>
+            usbNextButton.Click += async (s, e) =>
             {
                 if (selectedUsbDrive == null) return;
-                StopUsbPolling();
+                StopUsbPolling(); // the list must not change while the question is open
+                if (!await Dialogs.ConfirmAsync(this, "This will erase EVERYTHING on this drive:\n\n" +
+                    $"{selectedUsbDrive.Name} ({selectedUsbDrive.SizeGB} GB)\n\n" +
+                    "External hard drives are listed here too. Is this the right drive?"))
+                {
+                    ShowUsbSelect();
+                    return;
+                }
                 _ = RunGuarded(DoFlashAsync());
             };
             bp.Children.Add(usbNextButton);
@@ -602,11 +609,6 @@ namespace LinuxSimplify
                                 };
 
                                 if (selectedKey != null && key(d) == selectedKey)
-                                {
-                                    r.IsChecked = true;
-                                    selectedUsbDrive = d;
-                                }
-                                else if (selectedUsbDrive == null)
                                 {
                                     r.IsChecked = true;
                                     selectedUsbDrive = d;

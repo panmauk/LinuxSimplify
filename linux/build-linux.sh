@@ -65,7 +65,7 @@ done
 CSPROJ="$SCRIPT_DIR/LinuxSimplify.Linux.csproj"
 [ -f "$CSPROJ" ] || die "cannot find $CSPROJ"
 [ -n "$VERSION" ] || VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$CSPROJ" | head -n1)"
-[ -n "$VERSION" ] || VERSION="1.0.1"
+[ -n "$VERSION" ] || VERSION="1.0.2"
 
 rid_of()       { case "$1" in x64) echo linux-x64 ;; arm64) echo linux-arm64 ;; esac; }
 deb_arch_of()  { case "$1" in x64) echo amd64 ;; arm64) echo arm64 ;; esac; }
@@ -101,6 +101,9 @@ stage_publish() {
         -p:Version="$VERSION" -p:DebugType=none -p:DebugSymbols=false -o "$out" --nologo -v minimal
     chmod 755 "$out/linuxsimplify" "$out/linuxsimplify-flash"
     find "$out" -name '*.pdb' -delete
+    # Licence texts that must travel with the program
+    mkdir -p "$out/licences"
+    cp "$REPO_DIR"/licences/linux/*.txt "$out/licences/"
     info "$(du -sh "$out" | cut -f1) in $(find "$out" -type f | wc -l) files"
 }
 
@@ -136,17 +139,18 @@ stage_deb() {
     cat > "$root/usr/share/doc/linuxsimplify/copyright" <<EOF
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: LinuxSimplify
-Source: https://panmox.org
+Source: https://github.com/panmauk/LinuxSimplify
 
 Files: *
-Copyright: 2025 LinuxSimplify authors
-License: GPL-3+
+Copyright: 2026 Gabriel Wenzel
+License: GPL-3
+Comment: Parts made by others keep their own licences. See
+ /opt/linuxsimplify/licences/THIRD-PARTY-NOTICES.txt
 
-License: GPL-3+
+License: GPL-3
  This program is free software: you can redistribute it and/or modify it under
  the terms of the GNU General Public License as published by the Free Software
- Foundation, either version 3 of the License, or (at your option) any later
- version.
+ Foundation, version 3.
  .
  On Debian systems, the complete text of the GNU General Public License
  version 3 can be found in /usr/share/common-licenses/GPL-3.
